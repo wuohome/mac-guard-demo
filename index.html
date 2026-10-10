@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- no-diagram-guard:allow 假資料示範頁，給瓊安看過才動工 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac 看門員（示範・假資料）</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mute:#777;--line:#e4e0d6;--ok:#2e7d4f;--warn:#c0392b;--acc:#3b5bdb;--dc:#313338;--dc2:#2b2d31}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .tag{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:6px;padding:2px 8px;font-size:13px}
+  h1{font-size:24px;margin:10px 0 4px}
+  .lead{color:#444;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .card h2{font-size:17px;margin:0 0 10px}
+  .big{font-size:20px;font-weight:700}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tl{list-style:none;margin:10px 0 0;padding:0}
+  .tl li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .tl li:last-child{border-bottom:0}
+  .t{min-width:52px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .who{font-weight:600}
+  .you{background:#fdecea;border-radius:8px;padding:6px 10px;margin:-4px 0}
+  .quiet{color:var(--ok);font-weight:600}
+  .loud{color:var(--warn);font-weight:600}
+  .dc{background:var(--dc);color:#dbdee1;border-radius:10px;padding:14px;font-size:15px;margin-top:10px}
+  .dc .ch{color:#949ba4;font-size:13px;margin-bottom:8px}
+  .dc .name{color:#f0b232;font-weight:700}
+  .dc .bot{background:#5865f2;color:#fff;font-size:11px;border-radius:4px;padding:0 4px;margin-left:4px}
+  .dc .time{color:#949ba4;font-size:12px;margin-left:6px}
+  .dc .mention{background:rgba(88,101,242,.3);color:#c9cdfb;border-radius:3px;padding:0 2px}
+  .dc .emb{border-left:4px solid #da373c;background:var(--dc2);border-radius:4px;padding:10px 12px;margin-top:6px}
+  .dc .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .dc .btns span{background:#4e5058;color:#fff;border-radius:4px;padding:6px 12px;font-size:14px;cursor:pointer}
+  .dc .btns span.g{background:#248046}
+  .dc .reply{margin-top:10px;color:#80848e;font-size:13px;display:none}
+  .none{color:var(--mute);font-style:italic}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{width:38%;font-weight:600}
+  .foot{color:var(--mute);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body><div class="wrap">
+
+<span class="tag">示範頁・以下資料都是假的</span>
+<h1>Mac 看門員</h1>
+<p class="lead">公司那台 Mac 偶爾會跳出「某支程式想讀你的桌面，要允許嗎？」這種視窗。沒人在電腦前按，整台就會卡住，像這次卡了 3 天半，LINE 後台、104 的瀏覽器都開不起來。看門員每分鐘巡一次，有視窗就替你按「不允許」，<b>平常你什麼都不會收到</b>。</p>
+
+<div class="card">
+  <h2>你會收到通知的情況，只有兩種</h2>
+  <table>
+    <tr><td>① 關不掉</td><td>看門員按了「不允許」，視窗還是一直在。這時整台可能正在卡，要有人去 Mac 前面看。</td></tr>
+    <tr><td>② 同一支程式一天問第三次</td><td>代表那支程式是真的需要那個資料夾，不是亂碰。要決定開放還是繼續擋。</td></tr>
+  </table>
+  <p style="margin:10px 0 0">通知會由<b>系統通報員</b>貼在「警報」頻道並提及你，跟其他系統警報同一個地方，<b>不會另外私訊你</b>。</p>
+</div>
+
+<div class="card">
+  <h2>點下面看三種日子</h2>
+  <div class="tabs">
+    <button data-k="calm" class="on">平常的一天</button>
+    <button data-k="stuck">關不掉的那天</button>
+    <button data-k="third">同一支程式問第三次</button>
+  </div>
+  <div id="sum" class="big"></div>
+  <ul class="tl" id="tl"></ul>
+  <div id="msg"></div>
+</div>
+
+<div class="card">
+  <h2>源頭也一起修</h2>
+  <p style="margin:0">這次是<b>工程師</b>自己闖的禍：10/6 下午找一個設定檔時，從整個家目錄往下翻，碰到了你的桌面、文件、下載、照片、音樂，一口氣跳出 5 個視窗。</p>
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li>工程師已經記下：以後找檔案只翻指定的專案資料夾，不再整個家目錄亂翻（今天已生效）。</li>
+    <li>動工後再加一道機器關卡：任何一隻機器人下指令要碰這幾個私人資料夾，會在執行前就被擋下來，不會等到跳視窗。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>它在背景安靜做事</h2>
+  <ul style="margin:0;padding-left:20px">
+    <li>不跳視窗、不動滑鼠、不搶畫面。</li>
+    <li>每一筆「誰想讀哪個資料夾、幾點被擋」都留紀錄，查問題時用。</li>
+    <li>碰到 Chrome 或正式服務在問，<b>不自動拒絕</b>，直接通知（拒絕了那個服務就會壞掉）。</li>
+  </ul>
+</div>
+
+<p class="foot">示範頁做給瓊安看，她說可以才動工。資料全為假資料。</p>
+</div>
+
+<script>
+const D={
+ calm:{sum:'<span class="quiet">這天你收到 0 則</span>',
+  tl:[['09:00','看門員','巡了 60 次，什麼都沒有'],
+      ['14:22','看門員','有程式想讀「下載」→ 替你按了不允許，記一筆'],
+      ['14:23','看門員','確認整台沒卡（試開資料夾 0.01 秒）'],
+      ['23:59','看門員','今天擋了 1 次，同一支只問 1 次，不用通知']],
+  msg:'<p class="none">這天沒有任何訊息給你。</p>'},
+ stuck:{sum:'<span class="loud">這天你收到 1 則</span>',
+  tl:[['10:05','看門員','有程式想讀「文件」→ 按了不允許'],
+      ['10:06','看門員','視窗還在，再按一次'],
+      ['10:08','看門員','連按 3 次都關不掉，整台開始變慢'],
+      ['10:08','系統通報員','<span class="you">在「警報」頻道提及你（下面那則）</span>']],
+  msg:`<div class="dc"><div class="ch"># 警報</div>
+   <div><span class="name">系統通報員</span><span class="bot">BOT</span><span class="time">今天 10:08</span></div>
+   <div><span class="mention">@瓊安</span> 公司 Mac 有一個隱私權視窗關不掉，整台可能正在卡。</div>
+   <div class="emb">誰在問：照片整理程式（假名）<br>想讀：你的「文件」資料夾<br>已試：自動按「不允許」3 次，都沒關掉<br>影響：新開的瀏覽器可能起不來（LINE 後台、預約頁）</div>
+   <div class="btns"><span class="g" data-r="收到，下次經過 Mac 時去按掉它。工程師同時會遠端再試。">我等一下去 Mac 前面看</span><span data-r="收到，工程師會遠端處理，好了再回報。">交給工程師處理</span></div>
+   <div class="reply"></div></div>`},
+ third:{sum:'<span class="loud">這天你收到 1 則</span>',
+  tl:[['08:30','看門員','記帳小幫手（假名）想讀「下載」→ 不允許（今天第 1 次）'],
+      ['11:10','看門員','同一支又想讀「下載」→ 不允許（第 2 次）'],
+      ['15:40','看門員','同一支第 3 次 → 不允許'],
+      ['15:40','系統通報員','<span class="you">在「警報」頻道提及你（下面那則）</span>']],
+  msg:`<div class="dc"><div class="ch"># 警報</div>
+   <div><span class="name">系統通報員</span><span class="bot">BOT</span><span class="time">今天 15:40</span></div>
+   <div><span class="mention">@瓊安</span> 有一支程式今天第 3 次想讀你的資料夾，看起來是真的需要。</div>
+   <div class="emb">誰在問：記帳小幫手（假名）<br>想讀：你的「下載」資料夾<br>今天被擋：3 次（08:30、11:10、15:40）<br>工程師的建議：它在找銀行對帳單，改成讓它讀指定的資料夾就好，不用開放整個「下載」</div>
+   <div class="btns"><span class="g" data-r="收到，工程師照建議改成指定資料夾，改好回報。">照工程師建議改</span><span data-r="收到，繼續擋。今天不會再通知你這支。">繼續擋</span></div>
+   <div class="reply"></div></div>`}
+};
+function show(k){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const d=D[k];
+  document.getElementById('sum').innerHTML=d.sum;
+  document.getElementById('tl').innerHTML=d.tl.map(r=>`<li><span class="t">${r[0]}</span><span><span class="who">${r[1]}</span>：${r[2]}</span></li>`).join('');
+  document.getElementById('msg').innerHTML=d.msg;
+  document.querySelectorAll('.btns span').forEach(s=>s.onclick=()=>{const r=s.closest('.dc').querySelector('.reply');r.style.display='block';r.textContent='（你按了「'+s.textContent+'」）→ '+s.dataset.r;});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+show('calm');
+</script>
+</body></html>
