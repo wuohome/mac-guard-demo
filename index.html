@@ -59,14 +59,16 @@
 <div class="card">
   <h2>點下面看四種日子</h2>
   <div class="tabs">
-    <button data-k="calm" class="on">平常的一天</button>
-    <button data-k="stuck">關不掉的那天</button>
-    <button data-k="third">同一支程式問第三次</button>
-    <button data-k="rare">很少見：要你出手</button>
+    <button type="button" data-k="calm" class="on" aria-pressed="true">平常的一天</button>
+    <button type="button" data-k="stuck" aria-pressed="false">關不掉的那天</button>
+    <button type="button" data-k="third" aria-pressed="false">同一支程式問第三次</button>
+    <button type="button" data-k="rare" aria-pressed="false">很少見：要你出手</button>
   </div>
-  <div id="sum" class="big"></div>
-  <ul class="tl" id="tl"></ul>
-  <div id="msg"></div>
+  <div aria-live="polite">
+    <div id="sum" class="big"></div>
+    <ul class="tl" id="tl"></ul>
+    <div id="msg"></div>
+  </div>
 </div>
 
 <div class="card">
@@ -124,13 +126,17 @@ const D={
    <div class="emb">我建議開放，因為它只讀不改、只讀那一個資料夾。<br>回「好」就開放；回「不要」就繼續擋，這個功能改成你手動丟檔。</div></div>`}
 };
 function show(k){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.querySelectorAll('.tabs button').forEach(b=>{
+    const on=b.dataset.k===k;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
   const d=D[k];
   document.getElementById('sum').innerHTML=d.sum;
   document.getElementById('tl').innerHTML=d.tl.map(r=>`<li><span class="t">${r[0]}</span><span><span class="who">${r[1]}</span>：${r[2]}</span></li>`).join('');
   document.getElementById('msg').innerHTML=d.msg;
-  }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
 show('calm');
 </script>
 </body></html>
