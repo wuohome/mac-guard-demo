@@ -46,6 +46,13 @@ test('每個分頁按鈕都對得到資料，資料也都有按鈕（不會點�
   assert.equal(buttons.length, 4);
 });
 
+test('分頁按鈕群組有無障礙名稱（螢幕閱讀器才知道這排按鈕在切換什麼）', () => {
+  const m = html.match(/<div class="tabs"([^>]*)>/);
+  assert.ok(m, '找不到 .tabs 容器');
+  assert.match(m[1], /role="group"/);
+  assert.match(m[1], /aria-label="[^"]+"/);
+});
+
 test('開頁預設顯示「平常的一天」，且 HTML 初始狀態跟腳本一致', () => {
   const { btns, els } = load();
   const on = btns.filter(b => b.classList.contains('on')).map(b => b.dataset.k);
